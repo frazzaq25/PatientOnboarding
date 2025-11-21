@@ -1,0 +1,5 @@
+{
+  "name": "Patient on boarding app",
+  "description": "A comprehensive dashboard for patient intake, insurance verification, and authorization tracking for therapy services.",
+  "requestFramePermissions": []
+}

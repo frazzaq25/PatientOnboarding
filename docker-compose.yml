@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # The Database
+  mongo:
+    image: mongo:latest
+    container_name: theraflow_db
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - mongo-data:/data/db
+
+  # Web Interface to view Database (Optional, helpful for debugging)
+  mongo-express:
+    image: mongo-express
+    container_name: theraflow_admin
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: password
+      ME_CONFIG_MONGODB_URL: mongodb://admin:password@mongo:27017/
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
