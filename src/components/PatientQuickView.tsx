@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Patient } from '../types';
 import { X, User, Shield, DollarSign, MapPin, Phone } from 'lucide-react';
@@ -21,8 +20,8 @@ const PatientQuickView: React.FC<PatientQuickViewProps> = ({ patient, onClose })
   );
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in duration-200">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" onClick={onClose}>
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in duration-200" onClick={(e) => e.stopPropagation()}>
         
         {/* Header */}
         <div className="bg-slate-900 text-white p-6 relative">
