@@ -3,7 +3,7 @@ import { Appointment, AppointmentStatus, Patient, ServiceType, Provider, Calenda
 import { 
   Calendar as CalendarIcon, Clock, User, Briefcase, Plus, CheckCircle2, 
   XCircle, FileText, ChevronLeft, ChevronRight, Heart, Repeat, List, 
-  Grid, Settings, Filter, Trash2, Settings2, CalendarDays, RefreshCw, AlertTriangle, Edit, Lock
+  Grid, Settings, Filter, Trash2, Settings2, CalendarDays, RefreshCw, AlertTriangle, Edit, Lock, Video
 } from 'lucide-react';
 
 interface CalendarModuleProps {
@@ -14,10 +14,11 @@ interface CalendarModuleProps {
   // Updated to accept date for specific instance updates
   onUpdateStatus: (id: string, status: AppointmentStatus, date?: string) => void;
   onNavigateToNotes: (appointment: Appointment) => void;
+  onStartTelehealth?: (appointment: Appointment) => void;
 }
 
 const CalendarModule: React.FC<CalendarModuleProps> = ({ 
-  appointments, patients, providers, onAddAppointment, onUpdateStatus, onNavigateToNotes 
+  appointments, patients, providers, onAddAppointment, onUpdateStatus, onNavigateToNotes, onStartTelehealth 
 }) => {
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [currentView, setCurrentView] = useState<'week' | 'month' | 'day'>('week');
@@ -245,6 +246,7 @@ const CalendarModule: React.FC<CalendarModuleProps> = ({
                                    {/* FIX: Passed 'day' to onUpdateStatus to enable recurrence splitting */}
                                    <button onClick={(e) => { e.stopPropagation(); onUpdateStatus(apt.id, 'Seen', day); }} title="Mark Seen" className="p-1 hover:bg-green-100 text-green-600 rounded"><CheckCircle2 size={12}/></button>
                                    <button onClick={(e) => { e.stopPropagation(); onNavigateToNotes(apt); }} title="Add Notes" className="p-1 hover:bg-indigo-100 text-indigo-600 rounded"><FileText size={12}/></button>
+                                   {onStartTelehealth && <button onClick={(e) => { e.stopPropagation(); onStartTelehealth(apt); }} title="Start Telehealth" className="p-1 hover:bg-blue-100 text-blue-600 rounded"><Video size={12}/></button>}
                                 </div>
                              </div>
                           ))}
@@ -342,6 +344,7 @@ const CalendarModule: React.FC<CalendarModuleProps> = ({
                       {/* FIX: Passed selectedDate to onUpdateStatus */}
                       <button onClick={() => onUpdateStatus(apt.id, 'Seen', selectedDate)} className="p-1.5 text-green-600 bg-green-50 rounded hover:bg-green-100"><CheckCircle2 size={16}/></button>
                       <button onClick={() => onNavigateToNotes(apt)} className="p-1.5 text-indigo-600 bg-indigo-50 rounded hover:bg-indigo-100"><FileText size={16}/></button>
+                      {onStartTelehealth && <button onClick={() => onStartTelehealth(apt)} className="p-1.5 text-blue-600 bg-blue-50 rounded hover:bg-blue-100"><Video size={16}/></button>}
                   </div>
                </div>
             )) : (

@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 export enum ServiceType {
@@ -190,7 +189,7 @@ export interface SystemUser {
   email: string;
   role: string;
   status: 'Active' | 'Inactive';
-  password?: string; // Added for user creation
+  password?: string;
 }
 
 export interface Address {
@@ -243,6 +242,7 @@ export interface Patient {
 }
 
 export type AppointmentStatus = 'Scheduled' | 'Arrived' | 'Seen' | 'No Show' | 'Cancelled' | 'Notes Added';
+export type AppointmentType = 'In-Office' | 'Video' | 'Audio' | 'Home';
 
 export interface Appointment {
   id: string;
@@ -250,6 +250,9 @@ export interface Appointment {
   patientName: string;
   providerId: string;
   serviceType: ServiceType | string; 
+  appointmentType: AppointmentType; // New Field
+  locationCode?: string; // CMS POS (e.g. 02, 11)
+  modifier?: string; // CMS Modifier (e.g. 95, GT)
   eventType?: string; 
   startDate: string; 
   endDate: string;   
@@ -257,6 +260,7 @@ export interface Appointment {
   endTime: string;   
   status: AppointmentStatus;
   notes?: string;
+  transcription?: string; // Saved text from video call
   isRecurring?: boolean;
   recurrencePattern?: 'Daily' | 'Weekly' | 'Monthly' | 'Custom';
   recurrenceEndDate?: string;
